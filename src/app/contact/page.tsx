@@ -21,7 +21,7 @@ export default async function Contact({
     <>
       <PageHeading
         eyebrow="GET IN TOUCH"
-        title="Good conversations start here."
+        title="Smart business moves start here"
         description={`Speak to our team in ${site.location} about company registration, corporate compliance, market entry or your business's next steps.`}
       />
       <section className="section-space">

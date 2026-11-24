@@ -56,7 +56,7 @@ export default function Home() {
                 Nigeria.
               </p>
               <p className="mt-2">
-                Our institutional management and corporate support cover:
+                Our institutional management and corporate consultancy services cover:
               </p>
               <ul className="mt-4 list-disc space-y-3 pl-5">
                 <li>
