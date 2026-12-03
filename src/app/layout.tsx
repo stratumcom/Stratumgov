@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/footer";
 import { site, isProductionSite } from "@/config/site";
 import { brandProperties } from "@/config/brand";
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
+import { GoogleAnalytics } from "@/components/shared/google-analytics";
 import { businessStructuredData } from "@/lib/structured-data";
 import "./globals.css";
 const bodyFont = localFont({
@@ -50,6 +51,7 @@ export default function RootLayout({
         </main>
         <ScrollReveal />
         <Footer />
+        <GoogleAnalytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

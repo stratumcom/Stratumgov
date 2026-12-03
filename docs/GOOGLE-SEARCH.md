@@ -53,3 +53,30 @@ After verification:
 4. Create or claim the business's [Google Business Profile](https://www.google.com/business/) if eligible. Use the same real business name, address, phone, hours and website. Business Profile verification is separate from Search Console.
 
 Submitting a sitemap does not guarantee indexing or a particular ranking. Sources: [sitemap submission](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [requesting a recrawl](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl), [structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies).
+
+## Google Analytics: website visitors
+
+Search Console verification does not create Google Analytics visitor reports. The website now loads the owner-supplied Google tag container **`GTM-PDLT6RBX`** in production. The supplied `gtm.js` / `gtag('js', ...)` snippet matches Google's current unified tag format; no additional legacy container bootstrap or duplicate Analytics script is installed. Use the business owner's Google account to connect this container to Google Analytics:
+
+During setup, the public container script returned HTTP 200 and referenced **`G-DSQ24BH3N1`**. First look for the existing Analytics property with that Web stream; create a property only if needed. This confirms that an Analytics identifier appears in the published script, rather than proving that the deployed website sends events or that a particular Google account has access to the reports.
+
+1. Open [Google Analytics](https://analytics.google.com/) and choose **Start measuring**, or **Admin → Create → Account/Property** if an account already exists.
+2. Create a property for **Stratum Corporate**, choose Nigeria's reporting time zone and the business's preferred reporting currency, and complete the business details.
+3. Add a **Web** data stream for `https://www.stratumcorporate.com`, named **Stratum Corporate website**.
+4. In the stream's **Enhanced measurement → Page views → Advanced settings**, keep page loads and page changes based on browser history enabled. The Google tag handles the initial page and Next.js navigation; this website does not send additional manual page views. Avoid adding a second page-view tag or history trigger for the same destination.
+5. In [Google Tag Manager](https://tagmanager.google.com/), select container **`GTM-PDLT6RBX`**. Confirm the website's Analytics destination is already connected. If missing, add a **Google Analytics destination** or **Google tag** using the stream's `G-` Measurement ID, with **Initialization — All Pages** triggering. Preview it and **Submit → Publish**. Follow [Google's container setup instructions](https://support.google.com/tagmanager/answer/9442095). Do not add a separate direct `gtag.js` installation for the same property.
+6. Deploy the updated website to Production. The supplied container ID is already configured in the code. To replace it later, set `NEXT_PUBLIC_GOOGLE_TAG_ID` in the hosting environment and rebuild/redeploy. The previous `NEXT_PUBLIC_GA_MEASUREMENT_ID` variable is no longer used.
+7. Visit the live site and navigate to a service page. In Google Analytics, open **Reports → Realtime** to confirm activity. If data is missing, check the correct property/stream, published container destination and whether your browser blocks the Google tag. Normal reports can take 24–48 hours to populate. Loading the container successfully does not by itself prove that Analytics receives events.
+
+Use these reports after data starts arriving (their grouping can vary with your property's report collection):
+
+- **Realtime:** recent visitors and pages being viewed.
+- **Acquisition → Traffic acquisition:** whether visits came from Google, social media, direct links or other sources.
+- **Engagement → Pages and screens:** popular pages and their view counts.
+- **Users / demographic and technology reports:** location and device information where available.
+
+Choose a date range to compare activity over time. Users, sessions and page views are different metrics: one person may visit several pages or return for another session. Measurements are estimates and can be reduced by ad blockers, browser settings and consent choices. Visits before activation are not recovered by installing the tag. This integration does not provide a custom admin dashboard on the website; reports remain in Google Analytics.
+
+The bootstrap sets Google signals and advertising personalization to false globally; container-level settings can override global values, so keep these features disabled in the container's Analytics configuration as well. Review the draft privacy notice and the property's data collection settings before activation. Keep personal details out of URLs and do not enable user-provided data collection or send enquiry fields/assessment answers as custom events.
+
+Official guides: [create an Analytics property and Web stream](https://support.google.com/analytics/answer/9304153), [find the Measurement ID](https://support.google.com/analytics/answer/12270356), [measure browser-history navigation](https://developers.google.com/analytics/devguides/collection/ga4/single-page-applications), [confirm data collection](https://support.google.com/analytics/answer/9333790).

@@ -53,6 +53,7 @@ docs/                  Implementation and verification notes
 | --- | --- |
 | `SITE_URL` | Optional public canonical origin; defaults to `https://www.stratumcorporate.com`. Use the final HTTPS domain, never a Vercel preview URL. |
 | `GOOGLE_SITE_VERIFICATION` | Optional real `content` value from Search Console's HTML verification tag. Rebuild/redeploy after setting it. |
+| `NEXT_PUBLIC_GOOGLE_TAG_ID` | Optional public Google tag override (`GTM-` container or `G-` Analytics ID). Defaults to the owner-supplied `GTM-PDLT6RBX`. Rebuild/redeploy after changing it. |
 | `RESEND_API_KEY` | Server-only sending key from Resend. |
 | `RESEND_FROM_EMAIL` | Verified sender, optionally `Business name <sender@verified-domain>`. Never the visitor's email. |
 | `RESEND_SENDER_VERIFIED` | Set `true` **only after** Resend verifies the actual sender domain/address. Defaults to false. |
@@ -73,6 +74,12 @@ None of the secret values are exposed to browser code. The deliberately public c
 Canonical links, sitemap, sharing URLs and structured data consistently use the public domain. `VERCEL_ENV=production` permits production indexing; Vercel preview/development deployments are noindexed and disallowed in robots.txt. Other hosts permit indexing only with `NODE_ENV=production`, with localhost origins still excluded. Form origin checking uses the incoming request and does not depend on the canonical URL. See [the Google Search setup guide](docs/GOOGLE-SEARCH.md) for verification and submission steps.
 
 The header information bar and contact sidebar share these contact settings. Set `OWNER_BUSINESS_HOURS` to the actual opening hours. The full `OWNER_OFFICE_ADDRESS` also determines the Google Maps search link; the existing map embed identifies the Garki office and must be updated if the office moves. Confirm the public address and map pin before publishing. The header always shows Facebook, X, LinkedIn and Instagram icons. Icons become links when their HTTPS profile URLs are configured; until then they have a “profile link coming soon” label and no navigation target. The footer includes only configured links; no example company profiles are published.
+
+## Google Analytics visitor reports
+
+The root layout loads the owner-supplied Google tag container **`GTM-PDLT6RBX`** on indexable production deployments. No environment variable or additional dependency is required for that supplied ID. `NEXT_PUBLIC_GOOGLE_TAG_ID` can override it with another `GTM-` container or a direct `G-` Analytics ID. Only one tag loader is rendered. Local development and Vercel previews do not load the tag. Reports are viewed privately in the owner's Google Analytics account.
+
+Follow [the Google Analytics setup and reporting steps](docs/GOOGLE-SEARCH.md#google-analytics-website-visitors). The container must have the business's Google Analytics destination connected and published; installing the loader alone does not establish that connection. Google Analytics is separate from Google Search Console: it measures website activity from multiple traffic sources rather than only Google search clicks. Collection begins after a working Analytics destination is published and the updated site is deployed. This code does not create a Google account/property, publish container settings, deploy the site or reconstruct historical visits.
 
 ## Resend setup and email flow
 
