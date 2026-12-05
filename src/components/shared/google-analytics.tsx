@@ -1,9 +1,8 @@
-import Script from "next/script";
 import { isProductionSite } from "@/config/site";
 
 export function GoogleAnalytics() {
   const tagId = (
-    process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "GTM-PDLT6RBX"
+    process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "G-DSQ24BH3N1"
   ).trim();
 
   if (!isProductionSite || !/^(GTM|G)-[A-Z0-9]+$/.test(tagId)) {
@@ -14,8 +13,9 @@ export function GoogleAnalytics() {
 
   return (
     <>
-      <Script id="google-analytics-config" strategy="afterInteractive">
-        {`
+      <script
+        id="google-analytics-config"
+        dangerouslySetInnerHTML={{ __html: `
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('set', {
@@ -24,12 +24,12 @@ export function GoogleAnalytics() {
           });
           gtag('js', new Date());
           ${isContainer ? "" : `gtag('config', ${JSON.stringify(tagId)});`}
-        `}
-      </Script>
-      <Script
+        ` }}
+      />
+      <script
         id="google-analytics-tag"
         src={`https://www.googletagmanager.com/${isContainer ? "gtm.js" : "gtag/js"}?id=${tagId}`}
-        strategy="afterInteractive"
+        async
       />
     </>
   );

@@ -41,6 +41,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-NG" style={brandProperties}>
+      <head>
+        <GoogleAnalytics />
+      </head>
       <body className={`${bodyFont.variable} ${headingFont.variable}`}>
         <a href="#main" className="skip-link">
           Skip to content
@@ -51,7 +54,6 @@ export default function RootLayout({
         </main>
         <ScrollReveal />
         <Footer />
-        <GoogleAnalytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

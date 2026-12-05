@@ -21,7 +21,7 @@ export function canIndexSite() {
 const socialProfiles = [
   { label: "Facebook", url: process.env.OWNER_FACEBOOK_URL || "" },
   { label: "X", url: process.env.OWNER_X_URL || "" },
-  { label: "LinkedIn", url: process.env.OWNER_LINKEDIN_URL || "" },
+  { label: "LinkedIn", url: process.env.OWNER_LINKEDIN_URL || "https://www.linkedin.com/company/stratum-corporate-ltd/" },
   { label: "Instagram", url: process.env.OWNER_INSTAGRAM_URL || "" },
 ].map((profile) => ({
   ...profile,
@@ -52,3 +52,16 @@ export const site = {
   brand,
 };
 export const isProductionSite = canIndexSite();
+
+export const officeLocations = [
+  {
+    id: "office-location",
+    name: "Abuja office",
+    address: site.address,
+  },
+  {
+    id: "warri-office-location",
+    name: "Warri branch",
+    address: "12 Okumagba Avenue, Warri, Delta State, Nigeria",
+  },
+];

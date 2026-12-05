@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
-import { site } from "@/config/site";
+import { officeLocations, site } from "@/config/site";
 import { activeServices } from "@/data/services";
 import Image from "next/image";
 import logo from "../../../public/images/stratumcorp_logo2.jpeg";
@@ -75,9 +75,15 @@ export function Footer() {
             <Link className="footer-link" href="/consultation">
               Book a consultation
             </Link>
-            <address className="mb-4 text-sm not-italic leading-6 text-white/80">
-              {site.address}
-            </address>
+            {officeLocations.map((office) => (
+              <address
+                key={office.id}
+                className="mb-4 text-sm not-italic leading-6 text-white/80"
+              >
+                <span className="block font-semibold">{office.name}</span>
+                {office.address}
+              </address>
+            ))}
             {site.email && (
               <a
                 className="footer-link break-all"

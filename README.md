@@ -53,7 +53,7 @@ docs/                  Implementation and verification notes
 | --- | --- |
 | `SITE_URL` | Optional public canonical origin; defaults to `https://www.stratumcorporate.com`. Use the final HTTPS domain, never a Vercel preview URL. |
 | `GOOGLE_SITE_VERIFICATION` | Optional real `content` value from Search Console's HTML verification tag. Rebuild/redeploy after setting it. |
-| `NEXT_PUBLIC_GOOGLE_TAG_ID` | Optional public Google tag override (`GTM-` container or `G-` Analytics ID). Defaults to the owner-supplied `GTM-PDLT6RBX`. Rebuild/redeploy after changing it. |
+| `NEXT_PUBLIC_GOOGLE_TAG_ID` | Optional public Google tag override (`GTM-` container or `G-` Analytics ID). Defaults to the owner-confirmed Analytics Measurement ID `G-DSQ24BH3N1`. Rebuild/redeploy after changing it. |
 | `RESEND_API_KEY` | Server-only sending key from Resend. |
 | `RESEND_FROM_EMAIL` | Verified sender, optionally `Business name <sender@verified-domain>`. Never the visitor's email. |
 | `RESEND_SENDER_VERIFIED` | Set `true` **only after** Resend verifies the actual sender domain/address. Defaults to false. |
@@ -77,9 +77,9 @@ The header information bar and contact sidebar share these contact settings. Set
 
 ## Google Analytics visitor reports
 
-The root layout loads the owner-supplied Google tag container **`GTM-PDLT6RBX`** on indexable production deployments. No environment variable or additional dependency is required for that supplied ID. `NEXT_PUBLIC_GOOGLE_TAG_ID` can override it with another `GTM-` container or a direct `G-` Analytics ID. Only one tag loader is rendered. Local development and Vercel previews do not load the tag. Reports are viewed privately in the owner's Google Analytics account.
+The root layout installs the owner-confirmed Analytics Measurement ID **`G-DSQ24BH3N1`** directly in the document head on indexable production deployments, using one asynchronous `gtag.js` loader and its `gtag('config', ...)` initialization. No environment variable or additional dependency is required. `NEXT_PUBLIC_GOOGLE_TAG_ID` can override it with another `G-` Analytics ID or a `GTM-` container. Local development and Vercel previews do not load the tag. Reports are viewed privately in the owner's Google Analytics account.
 
-Follow [the Google Analytics setup and reporting steps](docs/GOOGLE-SEARCH.md#google-analytics-website-visitors). The container must have the business's Google Analytics destination connected and published; installing the loader alone does not establish that connection. Google Analytics is separate from Google Search Console: it measures website activity from multiple traffic sources rather than only Google search clicks. Collection begins after a working Analytics destination is published and the updated site is deployed. This code does not create a Google account/property, publish container settings, deploy the site or reconstruct historical visits.
+Follow [the Google Analytics setup and reporting steps](docs/GOOGLE-SEARCH.md#google-analytics-website-visitors). If overriding the direct installation with a container, its Analytics destination must be connected and published; installing a container loader alone does not establish that connection. Google Analytics is separate from Google Search Console: it measures website activity from multiple traffic sources rather than only Google search clicks. Collection begins after the updated site is deployed and the tag can send events to the selected Analytics stream. This code does not create a Google account/property, publish container settings, deploy the site or reconstruct historical visits.
 
 ## Resend setup and email flow
 

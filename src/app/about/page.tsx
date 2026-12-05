@@ -8,7 +8,7 @@ import {
   companyPhilosophy,
 } from "@/data/company-profile";
 import { seo } from "@/lib/seo";
-import { site } from "@/config/site";
+import { officeLocations, site } from "@/config/site";
 export const metadata = seo(
   "Corporate Advisory Firm in Abuja, Nigeria",
   "Meet Stratum Corporate Ltd., an Abuja-based corporate governance, HR and regulatory compliance advisory firm for Nigerian businesses and international investors.",
@@ -31,7 +31,8 @@ export default function About() {
               Based in {site.location}, Stratum Corporate Ltd. helps local
               founders, growing businesses and international investors with
               company formation, market entry and ongoing corporate compliance.
-              Our office is at {site.address}.
+              Our Abuja office is at {site.address}, with a second branch at{" "}
+              {officeLocations[1].address}.
             </p>
             {companyProfile.map((paragraph) => (
               <p

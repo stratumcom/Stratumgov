@@ -4,11 +4,11 @@ import { OfficeMap } from "@/components/contact/office-map";
 import { WhatsAppCTA } from "@/components/shared/whatsapp-cta";
 import { PageHeading } from "@/components/shared/page-heading";
 import { Container } from "@/components/shared/container";
-import { site } from "@/config/site";
+import { officeLocations, site } from "@/config/site";
 import { seo } from "@/lib/seo";
 export const metadata = seo(
-  "Contact Our Abuja Office",
-  "Contact Stratum Corporate Ltd. in Garki, Abuja, Nigeria for company registration, corporate compliance, HR consulting, trademarks and regulatory support.",
+  "Contact Our Abuja and Warri Offices",
+  "Contact Stratum Corporate Ltd. in Abuja and Warri, Nigeria for company registration, corporate compliance, HR consulting, trademarks and regulatory support.",
   "/contact",
 );
 export default async function Contact({
@@ -22,7 +22,7 @@ export default async function Contact({
       <PageHeading
         eyebrow="GET IN TOUCH"
         title="Smart business moves start here"
-        description={`Speak to our team in ${site.location} about company registration, corporate compliance, market entry or your business's next steps.`}
+        description="Speak to our team in Abuja or Warri about company registration, corporate compliance, market entry or your business's next steps."
       />
       <section className="section-space">
         <Container className="grid items-start gap-8 lg:grid-cols-[1.2fr_.8fr]">
@@ -49,7 +49,11 @@ export default async function Contact({
             >
               Contact details
             </h2>
-            <OfficeMap />
+            <div className="space-y-7">
+              {officeLocations.map((office) => (
+                <OfficeMap key={office.id} office={office} />
+              ))}
+            </div>
             <div className="my-9 space-y-7">
               {site.email && (
                 <div className="flex gap-4">
@@ -79,17 +83,17 @@ export default async function Contact({
                   </div>
                 </div>
               )}
-              {site.address && (
-                <div className="flex gap-4">
-                  <MapPin className="mt-1 size-5 text-highlight" />
+              {officeLocations.filter((office) => office.address).map((office) => (
+                <div key={office.id} className="flex gap-4">
+                  <MapPin className="mt-1 size-5 shrink-0 text-highlight" />
                   <div>
-                    <h3 className="text-base font-semibold">Office address</h3>
+                    <h3 className="text-base font-semibold">{office.name}</h3>
                     <p className="mt-2 text-base text-muted-foreground">
-                      {site.address}
+                      {office.address}
                     </p>
                   </div>
                 </div>
-              )}
+              ))}
               {site.businessHours && (
                 <div className="flex gap-4">
                   <Clock className="mt-1 size-5 text-highlight" />
